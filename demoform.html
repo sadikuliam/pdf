@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advance level Data Entry Form (Demo)</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: #fff;
+            padding: 20px 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h2, h3 {
+            text-align: center;
+            color: #333;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .col {
+            flex: 1;
+            min-width: 250px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="text"], input[type="number"], input[type="date"], input[type="file"], select {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .radio-group {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        .radio-group label {
+            font-weight: normal;
+            display: inline;
+        }
+        fieldset {
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            padding: 15px;
+        }
+        legend {
+            font-weight: bold;
+            padding: 0 5px;
+        }
+        .hidden {
+            display: none;
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .submit-btn:hover {
+            background: #218838;
+        }
+        .file-hint {
+            font-size: 0.85em;
+            color: #666;
+        }
+        /* Success Screen Styles */
+        #successScreen {
+            text-align: center;
+            padding: 50px;
+        }
+        #successScreen h1 {
+            color: green;
+            font-size: 3em;
+        }
+        .btn-another {
+            padding: 10px 20px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        .btn-another:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="formContainer">
+        <h2>Advance level Data Entry Form (Demo)</h2>
+        <form id="dataEntryForm">
+            
+            <fieldset>
+                <legend>Basic Information</legend>
+                <div class="row">
+                    <div class="col form-group">
+                        <label>Form No. (5 digits)</label>
+                        <input type="text" id="formNo" pattern="\d{5}" maxlength="5" title="Must be exactly 5 digits" required>
+                    </div>
+                    <div class="col form-group">
+                        <label>Date</label>
+                        <input type="date" id="date" required>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col form-group">
+                        <label>Aadhar No (12 digits)</label>
+                        <input type="text" id="aadhar" pattern="\d{12}" maxlength="12" title="Must be exactly 12 digits" required>
+                    </div>
+                    <div class="col form-group">
+                        <label>Mobile No (10 digits)</label>
+                        <input type="text" id="mobile" pattern="\d{10}" maxlength="10" title="Must be exactly 10 digits" required>
+                    </div>
+                </div>
+
+                <label>Name of the Applicant</label>
+                <div class="row">
+                    <div class="col form-group"><input type="text" placeholder="First Name" required></div>
+                    <div class="col form-group"><input type="text" placeholder="Middle Name"></div>
+                    <div class="col form-group"><input type="text" placeholder="Last Name" required></div>
+                </div>
+
+                <div class="row">
+                    <div class="col form-group">
+                        <label>Date of Birth</label>
+                        <input type="date" id="dob" onchange="calculateAge()" required>
+                    </div>
+                    <div class="col form-group">
+                        <label>AGE (years)</label>
+                        <input type="number" id="age" readonly placeholder="Automatic calculation">
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col form-group">
+                        <label>Caste</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="caste" value="SC" onchange="toggleCaste()" required> SC</label>
+                            <label><input type="radio" name="caste" value="ST" onchange="toggleCaste()"> ST</label>
+                            <label><input type="radio" name="caste" value="OBC" onchange="toggleCaste()"> OBC</label>
+                            <label><input type="radio" name="caste" value="Gen" onchange="toggleCaste()"> Gen</label>
+                        </div>
+                    </div>
+                    <div class="col form-group" id="certContainer">
+                        <label>Certificate no.</label>
+                        <input type="text" id="certNo">
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Family Details</legend>
+                <label>Father Name of the applicant</label>
+                <div class="row">
+                    <div class="col form-group"><input type="text" placeholder="First Name" required></div>
+                    <div class="col form-group"><input type="text" placeholder="Middle Name"></div>
+                    <div class="col form-group"><input type="text" placeholder="Last Name" required></div>
+                </div>
+
+                <label>Mother Name of the applicant</label>
+                <div class="row">
+                    <div class="col form-group"><input type="text" placeholder="First Name" required></div>
+                    <div class="col form-group"><input type="text" placeholder="Middle Name"></div>
+                    <div class="col form-group"><input type="text" placeholder="Last Name" required></div>
+                </div>
+
+                <div class="form-group">
+                    <label>Marital Status</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="marital" value="Unmarried" onchange="toggleSpouse()" required> Unmarried</label>
+                        <label><input type="radio" name="marital" value="Married" onchange="toggleSpouse()"> Married</label>
+                    </div>
+                </div>
+
+                <div id="spouseContainer" class="hidden">
+                    <label>Spouse Name of the applicant</label>
+                    <div class="row">
+                        <!-- Added class 'spouse-req' to target First and Last names only -->
+                        <div class="col form-group"><input type="text" class="spouse-req" placeholder="First Name"></div>
+                        <div class="col form-group"><input type="text" placeholder="Middle Name"></div>
+                        <div class="col form-group"><input type="text" class="spouse-req" placeholder="Last Name"></div>
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Address</legend>
+                <div class="row">
+                    <div class="col form-group">
+                        <label>House no.</label>
+                        <input type="text" required>
+                    </div>
+                    <div class="col form-group">
+                        <label>Village</label>
+                        <input type="text" required>
+                    </div>
+                    <div class="col form-group">
+                        <label>Block/Municipality</label>
+                        <input type="text" required>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col form-group">
+                        <label>P.S (Police Station)</label>
+                        <input type="text" required>
+                    </div>
+                    <div class="col form-group">
+                        <label>P.O (Post Office)</label>
+                        <input type="text" required>
+                    </div>
+                    <div class="col form-group">
+                        <label>GP/Ward</label>
+                        <input type="text" required>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col form-group">
+                        <label>District</label>
+                        <select required>
+                            <option value="">Select District</option>
+                            <option value="Alipurduar">Alipurduar</option>
+                            <option value="Bankura">Bankura</option>
+                            <option value="Birbhum">Birbhum</option>
+                            <option value="Cooch Behar">Cooch Behar</option>
+                            <option value="Dakshin Dinajpur">Dakshin Dinajpur</option>
+                            <option value="Darjeeling">Darjeeling</option>
+                            <option value="Hooghly">Hooghly</option>
+                            <option value="Howrah">Howrah</option>
+                            <option value="Jalpaiguri">Jalpaiguri</option>
+                            <option value="Jhargram">Jhargram</option>
+                            <option value="Kalimpong">Kalimpong</option>
+                            <option value="Kolkata">Kolkata</option>
+                            <option value="Malda">Malda</option>
+                            <option value="Murshidabad">Murshidabad</option>
+                            <option value="Nadia">Nadia</option>
+                            <option value="North 24 Parganas">North 24 Parganas</option>
+                            <option value="Paschim Bardhaman">Paschim Bardhaman</option>
+                            <option value="Paschim Medinipur">Paschim Medinipur</option>
+                            <option value="Purba Bardhaman">Purba Bardhaman</option>
+                            <option value="Purba Medinipur">Purba Medinipur</option>
+                            <option value="Purulia">Purulia</option>
+                            <option value="South 24 Parganas">South 24 Parganas</option>
+                            <option value="Uttar Dinajpur">Uttar Dinajpur</option>
+                        </select>
+                    </div>
+                    <div class="col form-group">
+                        <label>STATE</label>
+                        <input type="text" value="WEST BENGAL" readonly>
+                    </div>
+                    <div class="col form-group">
+                        <label>PIN</label>
+                        <input type="text" pattern="\d{6}" maxlength="6" required>
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Qualifications & Bank Info</legend>
+                <div class="row">
+                    <div class="col form-group">
+                        <label>Education Qualification</label>
+                        <select required>
+                            <option value="">Select</option>
+                            <option value="MADHYAMIK">MADHYAMIK</option>
+                            <option value="HS">HS</option>
+                            <option value="Graduation">Graduation</option>
+                            <option value="Masters">Masters</option>
+                        </select>
+                    </div>
+                    <div class="col form-group">
+                        <label>Technical Qualification</label>
+                        <select required>
+                            <option value="">Select</option>
+                            <option value="Basic">Basic</option>
+                            <option value="Diploma">Diploma</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <h4>Bank Information</h4>
+                <div class="row">
+                    <div class="col form-group">
+                        <label>Bank Name</label>
+                        <input type="text" required>
+                    </div>
+                    <div class="col form-group">
+                        <label>Branch Name</label>
+                        <input type="text" required>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col form-group">
+                        <label>Account No.</label>
+                        <input type="text" required>
+                    </div>
+                    <div class="col form-group">
+                        <label>IFSC</label>
+                        <input type="text" required>
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Upload Documents</legend>
+                <p class="file-hint">All files must be within 100 kb and in PDF or JPEG format.</p>
+                
+                <div class="form-group">
+                    <label>Passport Size Photograph</label>
+                    <input type="file" accept=".pdf, .jpg, .jpeg" onchange="validateFile(this)" required>
+                </div>
+                <div class="form-group">
+                    <label>Aadhar Card</label>
+                    <input type="file" accept=".pdf, .jpg, .jpeg" onchange="validateFile(this)" required>
+                </div>
+                <div class="form-group">
+                    <label>Highest Education Qualification Certificate</label>
+                    <input type="file" accept=".pdf, .jpg, .jpeg" onchange="validateFile(this)" required>
+                </div>
+                <div class="form-group">
+                    <label>Technical Education Certificate</label>
+                    <input type="file" accept=".pdf, .jpg, .jpeg" onchange="validateFile(this)" required>
+                </div>
+                <div class="form-group">
+                    <label>Bank Passbook</label>
+                    <input type="file" accept=".pdf, .jpg, .jpeg" onchange="validateFile(this)" required>
+                </div>
+                <div class="form-group">
+                    <label>Madhyamik Admit or Birth Certificate</label>
+                    <input type="file" accept=".pdf, .jpg, .jpeg" onchange="validateFile(this)" required>
+                </div>
+            </fieldset>
+
+            <button type="submit" class="submit-btn">SUBMIT</button>
+        </form>
+    </div>
+
+    <div id="successScreen" class="hidden">
+        <h1>SUCCESS</h1>
+        <p>Your form has been successfully submitted.</p>
+        <button class="btn-another" onclick="resetForm()">ANOTHER SUBMIT</button>
+    </div>
+</div>
+
+<script>
+    // Calculate Age automatically
+    function calculateAge() {
+        const dobInput = document.getElementById("dob").value;
+        if (dobInput) {
+            const dob = new Date(dobInput);
+            const diff_ms = Date.now() - dob.getTime();
+            const age_dt = new Date(diff_ms); 
+            const age = Math.abs(age_dt.getUTCFullYear() - 1970);
+            document.getElementById("age").value = age;
+        }
+    }
+
+    // Toggle Certificate Number based on Caste
+    function toggleCaste() {
+        const caste = document.querySelector('input[name="caste"]:checked').value;
+        const certContainer = document.getElementById("certContainer");
+        const certInput = document.getElementById("certNo");
+        
+        if (caste === "Gen") {
+            certContainer.classList.add("hidden");
+            certInput.removeAttribute("required");
+            certInput.value = ""; // clear value
+        } else {
+            certContainer.classList.remove("hidden");
+            certInput.setAttribute("required", "true");
+        }
+    }
+
+    // Toggle Spouse Name based on Marital Status
+    function toggleSpouse() {
+        const marital = document.querySelector('input[name="marital"]:checked').value;
+        const spouseContainer = document.getElementById("spouseContainer");
+        const allInputs = spouseContainer.querySelectorAll('input'); // Select all inputs to clear them
+        const reqInputs = spouseContainer.querySelectorAll('.spouse-req'); // Select only First/Last name for required
+        
+        if (marital === "Unmarried") {
+            spouseContainer.classList.add("hidden");
+            allInputs.forEach(input => {
+                input.removeAttribute("required");
+                input.value = ""; // clear values
+            });
+        } else {
+            spouseContainer.classList.remove("hidden");
+            // Only apply 'required' to the ones with the .spouse-req class
+            reqInputs.forEach(input => input.setAttribute("required", "true"));
+        }
+    }
+
+    // Validate File Size (100KB) and Type (PDF/JPEG)
+    function validateFile(input) {
+        const file = input.files[0];
+        if (file) {
+            const fileSize = file.size / 1024; // convert to KB
+            const validTypes = ['image/jpeg', 'application/pdf'];
+            
+            if (fileSize > 100) {
+                alert("File size exceeds 100 KB. Please upload a smaller file.");
+                input.value = ""; // clear the input
+            } else if (!validTypes.includes(file.type)) {
+                alert("Invalid file type. Please upload a PDF or JPEG file.");
+                input.value = ""; 
+            }
+        }
+    }
+
+    // Form Submission Logic
+    document.getElementById('dataEntryForm').addEventListener('submit', function(e) {
+        e.preventDefault(); // Prevent actual submission to server
+        document.getElementById('formContainer').classList.add('hidden');
+        document.getElementById('successScreen').classList.remove('hidden');
+    });
+
+    // Reset Form for "Another Submit"
+    function resetForm() {
+        document.getElementById('dataEntryForm').reset();
+        
+        // Reset dynamic fields manually
+        document.getElementById("certContainer").classList.remove("hidden");
+        document.getElementById("spouseContainer").classList.add("hidden");
+        document.getElementById("age").value = "";
+
+        // Switch screens back
+        document.getElementById('successScreen').classList.add('hidden');
+        document.getElementById('formContainer').classList.remove('hidden');
+        window.scrollTo(0, 0); // Scroll to top
+    }
+</script>
+
+</body>
+</html>
