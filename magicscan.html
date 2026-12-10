@@ -184,9 +184,9 @@
             <div>
                 <h1 class="text-base font-bold tracking-tight text-white flex items-center space-x-1.5">
                     <span>SHMscanner</span>
-                    <span class="text-xs bg-blue-500/20 text-blue-400 border border-blue-500/30 font-semibold px-2 py-0.5 rounded-full">Magic AI</span>
+                    <span class="text-xs bg-blue-500/20 text-blue-400 border border-blue-500/30 font-semibold px-2 py-0.5 rounded-full">Magic AI Pro</span>
                 </h1>
-                <p class="text-[11px] text-slate-400 hidden sm:block">Homography Perspective Engine & Document Enhancer</p>
+                <p class="text-[11px] text-slate-400 hidden sm:block">Homography Engine & Adaptive Shadow-Removal Scanner</p>
             </div>
         </div>
 
@@ -213,24 +213,29 @@
         <div id="mainWorkspace" class="flex-1 flex flex-col bg-slate-950 relative overflow-hidden">
             
             <!-- Contextual Mode Toggle Sub-Header -->
-            <div id="modeToolbar" class="hidden bg-slate-900/90 backdrop-blur border-b border-slate-800 px-4 py-2.5 flex items-center justify-between z-20">
+            <div id="modeToolbar" class="hidden bg-slate-900/90 backdrop-blur border-b border-slate-800 px-4 py-2.5 flex items-center justify-between z-20 gap-2">
                 <div class="flex items-center space-x-1 bg-slate-950 p-1 rounded-xl border border-slate-800">
-                    <button id="btnTabCrop" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-medium transition flex items-center space-x-1.5 bg-blue-600 text-white">
+                    <button id="btnTabCrop" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-medium transition flex items-center space-x-1.5 bg-blue-600 text-white cursor-pointer">
                         <i data-lucide="crop" class="w-3.5 h-3.5"></i>
                         <span>Crop & Perspective</span>
                     </button>
-                    <button id="btnTabEnhance" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-medium transition flex items-center space-x-1.5 text-slate-400 hover:text-white">
+                    <button id="btnTabEnhance" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-medium transition flex items-center space-x-1.5 text-slate-400 hover:text-white cursor-pointer">
                         <i data-lucide="wand-2" class="w-3.5 h-3.5"></i>
                         <span>Magic Filters</span>
                     </button>
                 </div>
 
                 <div class="flex items-center space-x-2">
-                    <button id="undoCropBtn" type="button" class="hidden p-2 bg-slate-800 hover:bg-slate-700 rounded-xl text-amber-400 text-xs flex items-center space-x-1 transition border border-slate-700" title="Revert to uncropped original">
+                    <!-- Press & Hold Before/After Comparison (visible in filter mode) -->
+                    <button id="compareBtn" type="button" class="hidden p-2 bg-slate-800 hover:bg-slate-700 rounded-xl text-blue-300 text-xs flex items-center space-x-1.5 transition border border-slate-700 cursor-pointer" title="Hold to view original unenhanced image">
+                        <i data-lucide="eye" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">Hold Original</span>
+                    </button>
+                    <button id="undoCropBtn" type="button" class="hidden p-2 bg-slate-800 hover:bg-slate-700 rounded-xl text-amber-400 text-xs flex items-center space-x-1 transition border border-slate-700 cursor-pointer" title="Revert to uncropped original">
                         <i data-lucide="undo-2" class="w-4 h-4"></i>
                         <span class="hidden sm:inline">Re-Crop</span>
                     </button>
-                    <button id="rotateBtn" type="button" class="p-2 bg-slate-800 hover:bg-slate-700 rounded-xl text-slate-300 text-xs flex items-center space-x-1 transition border border-slate-700">
+                    <button id="rotateBtn" type="button" class="p-2 bg-slate-800 hover:bg-slate-700 rounded-xl text-slate-300 text-xs flex items-center space-x-1 transition border border-slate-700 cursor-pointer">
                         <i data-lucide="rotate-cw" class="w-4 h-4"></i>
                         <span class="hidden sm:inline">Rotate 90°</span>
                     </button>
@@ -252,18 +257,23 @@
                     <span class="absolute bottom-1 right-1.5 text-[9px] font-bold bg-slate-950/80 text-blue-300 px-1.5 py-0.5 rounded">2.5x ZOOM</span>
                 </div>
 
+                <!-- Original Preview Badge (shown while holding Compare) -->
+                <div id="compareBadge" class="hidden absolute top-4 left-1/2 -translate-x-1/2 z-40 bg-slate-900/90 border border-blue-500/50 text-blue-300 px-3 py-1 rounded-full text-xs font-semibold shadow-lg pointer-events-none">
+                    Showing Original Unfiltered Image
+                </div>
+
                 <!-- Initial Empty / Drag & Drop Placeholder -->
                 <div id="emptyState" class="text-center p-8 max-w-md w-full rounded-2xl border-2 border-dashed border-slate-800 bg-slate-900/40 flex flex-col items-center">
                     <div class="p-4 bg-blue-500/10 text-blue-400 rounded-2xl mb-4">
                         <i data-lucide="scan" class="w-10 h-10"></i>
                     </div>
                     <h3 class="text-sm font-semibold text-white mb-1">No Document Loaded</h3>
-                    <p class="text-xs text-slate-400 mb-5 leading-relaxed">Upload tilted photos or PDFs. Our AI Homography engine automatically flattens perspective distortions.</p>
+                    <p class="text-xs text-slate-400 mb-5 leading-relaxed">Upload tilted or shadowed photos & PDFs. Our AI Illumination Engine removes uneven shadows and flattens perspective automatically.</p>
                     
                     <div class="flex flex-col sm:flex-row gap-2.5 w-full mb-4">
                         <button id="sampleDocBtn" type="button" class="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2.5 rounded-xl text-xs font-semibold flex items-center justify-center space-x-2 transition shadow-lg shadow-blue-600/20 active:scale-95 cursor-pointer flex-1">
                             <i data-lucide="sparkles" class="w-4 h-4"></i>
-                            <span>Try Tilted Demo Doc</span>
+                            <span>Try Shadowed Demo Doc</span>
                         </button>
                         <button id="emptyUploadBtn" type="button" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-4 py-2.5 rounded-xl text-xs font-semibold flex items-center justify-center space-x-2 border border-slate-700 transition active:scale-95 cursor-pointer flex-1">
                             <i data-lucide="upload-cloud" class="w-4 h-4 text-blue-400"></i>
@@ -330,20 +340,30 @@
                 <!-- Enhancement & Filters Actions -->
                 <div id="filterControls" class="hidden flex-col space-y-3">
                     <!-- Filter Presets Horizontal List -->
-                    <div class="flex items-center space-x-2 overflow-x-auto no-scrollbar pb-0.5">
-                        <button data-filter="magic" type="button" class="filter-btn active bg-blue-600 text-white px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap flex items-center space-x-1.5 border border-blue-400 shadow-sm cursor-pointer">
-                            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-                            <span>Magic Color</span>
-                        </button>
-                        <button data-filter="crisp_bw" type="button" class="filter-btn bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap flex items-center space-x-1.5 cursor-pointer">
-                            <i data-lucide="binary" class="w-3.5 h-3.5 text-blue-400"></i>
-                            <span>B&W Document</span>
-                        </button>
-                        <button data-filter="gray" type="button" class="filter-btn bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap cursor-pointer">
-                            Grayscale HD
-                        </button>
-                        <button data-filter="original" type="button" class="filter-btn bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap cursor-pointer">
-                            Original Cropped
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center space-x-2 overflow-x-auto no-scrollbar pb-0.5">
+                            <button data-filter="magic" type="button" class="filter-btn active bg-blue-600 text-white px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap flex items-center space-x-1.5 border border-blue-400 shadow-sm cursor-pointer">
+                                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                                <span>Magic Color</span>
+                            </button>
+                            <button data-filter="soft_color" type="button" class="filter-btn bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap flex items-center space-x-1.5 cursor-pointer">
+                                <i data-lucide="sun" class="w-3.5 h-3.5 text-amber-400"></i>
+                                <span>Soft Clean</span>
+                            </button>
+                            <button data-filter="crisp_bw" type="button" class="filter-btn bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap flex items-center space-x-1.5 cursor-pointer">
+                                <i data-lucide="binary" class="w-3.5 h-3.5 text-blue-400"></i>
+                                <span>B&W Document</span>
+                            </button>
+                            <button data-filter="gray" type="button" class="filter-btn bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap cursor-pointer">
+                                Grayscale HD
+                            </button>
+                            <button data-filter="original" type="button" class="filter-btn bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap cursor-pointer">
+                                Original Cropped
+                            </button>
+                        </div>
+
+                        <button id="resetSlidersBtn" type="button" class="text-[11px] text-slate-400 hover:text-white px-2 py-1 rounded-lg bg-slate-800/80 border border-slate-700 whitespace-nowrap transition cursor-pointer" title="Reset sliders to optimal AI defaults">
+                            Reset
                         </button>
                     </div>
 
@@ -352,30 +372,30 @@
                         <div>
                             <div class="flex justify-between text-[11px] text-slate-400 mb-1">
                                 <span>Brightness</span>
-                                <span id="valBrightness" class="font-mono text-blue-400">10</span>
+                                <span id="valBrightness" class="font-mono text-blue-400">0</span>
                             </div>
-                            <input type="range" id="sliderBrightness" min="-50" max="80" value="10" class="w-full h-1 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-blue-500">
+                            <input type="range" id="sliderBrightness" min="-50" max="50" value="0" class="w-full h-1 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-blue-500">
                         </div>
                         <div>
                             <div class="flex justify-between text-[11px] text-slate-400 mb-1">
                                 <span>Contrast</span>
-                                <span id="valContrast" class="font-mono text-blue-400">35</span>
+                                <span id="valContrast" class="font-mono text-blue-400">20</span>
                             </div>
-                            <input type="range" id="sliderContrast" min="-30" max="100" value="35" class="w-full h-1 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-blue-500">
+                            <input type="range" id="sliderContrast" min="-30" max="80" value="20" class="w-full h-1 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-blue-500">
                         </div>
                         <div>
                             <div class="flex justify-between text-[11px] text-slate-400 mb-1">
                                 <span>Paper Clean</span>
-                                <span id="valThreshold" class="font-mono text-blue-400">45</span>
+                                <span id="valThreshold" class="font-mono text-blue-400">50</span>
                             </div>
-                            <input type="range" id="sliderThreshold" min="10" max="90" value="45" class="w-full h-1 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-blue-500">
+                            <input type="range" id="sliderThreshold" min="0" max="100" value="50" class="w-full h-1 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-blue-500">
                         </div>
                         <div>
                             <div class="flex justify-between text-[11px] text-slate-400 mb-1">
                                 <span>Sharpness</span>
-                                <span id="valSharpness" class="font-mono text-blue-400">30</span>
+                                <span id="valSharpness" class="font-mono text-blue-400">35</span>
                             </div>
-                            <input type="range" id="sliderSharpness" min="0" max="100" value="30" class="w-full h-1 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-blue-500">
+                            <input type="range" id="sliderSharpness" min="0" max="100" value="35" class="w-full h-1 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-blue-500">
                         </div>
                     </div>
                 </div>
@@ -458,9 +478,10 @@
     <script>
         /**
          * Global Scanner State Management
-         * - originalUploads: Stores untouched full-frame source images so user can re-crop anytime
-         * - workingImages: Stores the currently cropped & rotated image used for filter passes
-         * - pages: Stores the final filtered dataURLs for thumbnails, PDF export, and printing
+         * - originalUploads: Untouched full-frame source images so user can re-crop anytime
+         * - workingImages: Currently cropped & rotated image used as source for filter passes
+         * - pages: Final enhanced dataURLs for thumbnails, PDF export, and printing
+         * - illuminationCache: Precomputed flat-field shadow map for instant 60fps slider updates
          */
         const state = {
             originalUploads: [],
@@ -469,7 +490,6 @@
             activePageIndex: -1,
             rawImage: null,
             isCropped: false,
-            // Normalized coordinates [Top-Left, Top-Right, Bottom-Right, Bottom-Left]
             corners: [{x:0.08, y:0.08}, {x:0.92, y:0.08}, {x:0.92, y:0.92}, {x:0.08, y:0.92}],
             activeHandle: -1,
             activeEdge: -1,
@@ -477,10 +497,11 @@
             dragStartCorners: [],
             mode: 'crop',
             filter: 'magic',
-            brightness: 10,
-            contrast: 35,
-            threshold: 45,
-            sharpness: 30
+            brightness: 0,
+            contrast: 20,
+            threshold: 50,
+            sharpness: 35,
+            illuminationCache: null // { imageRef, w, h, srcData, bgW, bgH, bgR, bgG, bgB }
         };
 
         // DOM References
@@ -503,6 +524,8 @@
         const btnTabCrop = document.getElementById('btnTabCrop');
         const btnTabEnhance = document.getElementById('btnTabEnhance');
         const undoCropBtn = document.getElementById('undoCropBtn');
+        const compareBtn = document.getElementById('compareBtn');
+        const compareBadge = document.getElementById('compareBadge');
         const pagesContainer = document.getElementById('pagesContainer');
         const pageCountEl = document.getElementById('pageCount');
         const noPagesText = document.getElementById('noPagesText');
@@ -570,9 +593,24 @@
 
         // Responsive Resize Observer for Workspace
         const resizeObserver = new ResizeObserver(() => {
-            if (state.rawImage) renderCanvas();
+            if (!state.rawImage) return;
+            if (state.mode === 'crop') {
+                renderCanvas();
+            } else {
+                fitCanvasToViewport(state.rawImage.width, state.rawImage.height);
+            }
         });
         resizeObserver.observe(canvasHolder);
+
+        function fitCanvasToViewport(w, h) {
+            const holderRect = canvasHolder.getBoundingClientRect();
+            const maxW = Math.max(100, holderRect.width - 32);
+            const maxH = Math.max(100, holderRect.height - 32);
+            const ratio = Math.min(maxW / w, maxH / h);
+            docCanvas.style.width = `${w * ratio}px`;
+            docCanvas.style.height = `${h * ratio}px`;
+            return { dispW: w * ratio, dispH: h * ratio };
+        }
 
         function triggerFileInput() {
             if (fileInput) {
@@ -660,7 +698,7 @@
             showToast('Photo captured! Adjust corners to crop.', 'success');
         });
 
-        // Generates a realistic tilted document on a dark desk so user can test Perspective Warp immediately
+        // Generates a realistic tilted document WITH a heavy uneven hand/phone shadow so user can test both Homography & Shadow Removal!
         document.getElementById('sampleDocBtn').addEventListener('click', loadSampleDoc);
 
         function loadSampleDoc() {
@@ -673,7 +711,7 @@
             c.fillStyle = '#1e293b';
             c.fillRect(0, 0, 1200, 1500);
 
-            // Subtle desk texture lines
+            // Subtle desk texture
             c.strokeStyle = 'rgba(255,255,255,0.03)';
             c.lineWidth = 2;
             for (let i = 0; i < 1500; i += 25) {
@@ -684,7 +722,6 @@
             }
 
             // Draw a tilted perspective document polygon
-            // TL: (220, 180), TR: (1020, 260), BR: (960, 1340), BL: (140, 1260)
             c.save();
             c.beginPath();
             c.moveTo(220, 180);
@@ -693,7 +730,6 @@
             c.lineTo(140, 1260);
             c.closePath();
 
-            // Shadow under paper
             c.shadowColor = 'rgba(0,0,0,0.6)';
             c.shadowBlur = 35;
             c.shadowOffsetX = 12;
@@ -701,20 +737,30 @@
 
             const grad = c.createLinearGradient(140, 180, 1020, 1340);
             grad.addColorStop(0, '#f8fafc');
-            grad.addColorStop(0.6, '#e2e8f0');
-            grad.addColorStop(1, '#94a3b8');
+            grad.addColorStop(0.55, '#eef2f6');
+            grad.addColorStop(1, '#d8e0ea');
             c.fillStyle = grad;
             c.fill();
             c.restore();
 
-            // Draw tilted text inside the paper using canvas transform
+            // Clip to paper region and draw content + realistic heavy cast shadow
+            c.save();
+            c.beginPath();
+            c.moveTo(220, 180);
+            c.lineTo(1020, 260);
+            c.lineTo(960, 1340);
+            c.lineTo(140, 1260);
+            c.closePath();
+            c.clip();
+
+            // Tilted text inside the paper
             c.save();
             c.translate(220, 180);
-            c.rotate(0.09); // Match paper tilt
+            c.rotate(0.09);
 
             c.fillStyle = '#0f172a';
             c.font = 'bold 34px Inter, sans-serif';
-            c.fillText('SHMSCANNER MAGIC AI', 60, 100);
+            c.fillText('SHMSCANNER MAGIC AI PRO', 60, 100);
 
             c.strokeStyle = '#2563eb';
             c.lineWidth = 4;
@@ -726,28 +772,51 @@
             c.fillStyle = '#1e293b';
             c.font = '22px Inter, sans-serif';
             const lines = [
-                '• True 8-DOF Projective Homography Matrix.',
-                '• Straightens tilted documents into flat A4 scans.',
-                '• Real-time 2.5x Loupe Magnifier on corner drag.',
-                '• AI Automatic Document Edge Detection.',
-                '• Shadow removal & adaptive contrast enhancement.'
+                '• Adaptive Flat-Field Shadow Removal Engine.',
+                '• Eliminates harsh dark blotches on shadowed pages.',
+                '• Preserves blue ink signatures & colored stamps.',
+                '• True 8-DOF Projective Homography straightening.',
+                '• Smooth anti-aliased B&W & Magic Color modes.'
             ];
             let y = 200;
             lines.forEach(line => {
                 c.fillText(line, 60, y);
-                y += 65;
+                y += 68;
             });
 
+            // Simulated blue pen signature in the shadowed area
+            c.strokeStyle = '#1d4ed8';
+            c.lineWidth = 4;
+            c.beginPath();
+            c.moveTo(80, y + 80);
+            c.bezierCurveTo(130, y + 30, 160, y + 120, 230, y + 60);
+            c.bezierCurveTo(270, y + 35, 310, y + 100, 360, y + 70);
+            c.stroke();
+            c.fillStyle = '#1d4ed8';
+            c.font = 'italic 20px Inter, sans-serif';
+            c.fillText('Approved & Signed', 95, y + 135);
+
+            // Green official stamp
             c.strokeStyle = '#16a34a';
             c.lineWidth = 4;
-            c.strokeRect(420, y + 60, 280, 100);
+            c.strokeRect(440, y + 50, 270, 95);
             c.fillStyle = '#16a34a';
             c.font = 'bold 24px Inter, sans-serif';
-            c.fillText('VERIFIED SCAN', 455, y + 118);
+            c.fillText('VERIFIED SCAN', 475, y + 108);
+            c.restore();
+
+            // Cast a realistic heavy diagonal phone/hand shadow over bottom-left
+            const shadowGrad = c.createRadialGradient(260, 1050, 80, 340, 1000, 560);
+            shadowGrad.addColorStop(0, 'rgba(18, 32, 24, 0.58)');
+            shadowGrad.addColorStop(0.55, 'rgba(22, 36, 28, 0.45)');
+            shadowGrad.addColorStop(0.85, 'rgba(22, 36, 28, 0.14)');
+            shadowGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+            c.fillStyle = shadowGrad;
+            c.fillRect(0, 0, 1200, 1500);
+
             c.restore();
 
             addPageToDocument(canvas.toDataURL('image/jpeg', 0.95));
-            // Auto-run edge detection on the tilted demo doc!
             setTimeout(() => {
                 autoDetectDocumentEdges(true);
             }, 150);
@@ -802,7 +871,7 @@
             const img = new Image();
             img.onload = () => {
                 state.rawImage = img;
-                // Check if this page was already cropped compared to original upload
+                state.illuminationCache = null; // Invalidate cache for new page
                 state.isCropped = (state.workingImages[index] !== state.originalUploads[index]);
                 updateUndoButtonState();
 
@@ -832,13 +901,14 @@
             }
         }
 
-        // Revert to uncropped original image so user can re-adjust crop
+        // Revert to uncropped original image
         undoCropBtn.addEventListener('click', () => {
             if (state.activePageIndex < 0) return;
             const origUrl = state.originalUploads[state.activePageIndex];
             state.workingImages[state.activePageIndex] = origUrl;
             state.pages[state.activePageIndex] = origUrl;
             state.isCropped = false;
+            state.illuminationCache = null;
             updateUndoButtonState();
             selectPage(state.activePageIndex);
             updatePagesSidebar();
@@ -851,26 +921,48 @@
         function switchMode(newMode) {
             state.mode = newMode;
             if (newMode === 'crop') {
-                btnTabCrop.className = "px-3.5 py-1.5 rounded-lg text-xs font-medium transition flex items-center space-x-1.5 bg-blue-600 text-white shadow";
-                btnTabEnhance.className = "px-3.5 py-1.5 rounded-lg text-xs font-medium transition flex items-center space-x-1.5 text-slate-400 hover:text-white";
+                btnTabCrop.className = "px-3.5 py-1.5 rounded-lg text-xs font-medium transition flex items-center space-x-1.5 bg-blue-600 text-white shadow cursor-pointer";
+                btnTabEnhance.className = "px-3.5 py-1.5 rounded-lg text-xs font-medium transition flex items-center space-x-1.5 text-slate-400 hover:text-white cursor-pointer";
                 cropControls.classList.remove('hidden');
                 filterControls.classList.add('hidden');
                 filterControls.classList.remove('flex');
+                compareBtn.classList.add('hidden');
                 svgOverlay.classList.remove('hidden');
                 renderCanvas();
             } else {
-                btnTabEnhance.className = "px-3.5 py-1.5 rounded-lg text-xs font-medium transition flex items-center space-x-1.5 bg-blue-600 text-white shadow";
-                btnTabCrop.className = "px-3.5 py-1.5 rounded-lg text-xs font-medium transition flex items-center space-x-1.5 text-slate-400 hover:text-white";
+                btnTabEnhance.className = "px-3.5 py-1.5 rounded-lg text-xs font-medium transition flex items-center space-x-1.5 bg-blue-600 text-white shadow cursor-pointer";
+                btnTabCrop.className = "px-3.5 py-1.5 rounded-lg text-xs font-medium transition flex items-center space-x-1.5 text-slate-400 hover:text-white cursor-pointer";
                 filterControls.classList.remove('hidden');
                 filterControls.classList.add('flex');
+                compareBtn.classList.remove('hidden');
                 cropControls.classList.add('hidden');
                 svgOverlay.classList.add('hidden');
                 removeCropHandles();
-                applyMagicFilter();
+                applyMagicFilter(true);
             }
         }
 
-        // 90-Degree Rotation (Updates both working image and original if uncropped)
+        // Hold to Compare Original vs Enhanced
+        function showOriginalComparison(e) {
+            if (e) e.preventDefault();
+            if (!state.rawImage || state.mode !== 'filter') return;
+            ctx.drawImage(state.rawImage, 0, 0, docCanvas.width, docCanvas.height);
+            compareBadge.classList.remove('hidden');
+        }
+        function hideOriginalComparison() {
+            if (state.mode !== 'filter') return;
+            compareBadge.classList.add('hidden');
+            applyMagicFilter(false);
+        }
+        compareBtn.addEventListener('pointerdown', showOriginalComparison);
+        window.addEventListener('pointerup', () => {
+            if (!compareBadge.classList.contains('hidden')) hideOriginalComparison();
+        });
+        compareBtn.addEventListener('pointerleave', () => {
+            if (!compareBadge.classList.contains('hidden')) hideOriginalComparison();
+        });
+
+        // 90-Degree Rotation
         document.getElementById('rotateBtn').addEventListener('click', () => {
             if (!state.rawImage) return;
             const tempCanvas = document.createElement('canvas');
@@ -885,12 +977,13 @@
             const rotatedImg = new Image();
             rotatedImg.onload = () => {
                 state.rawImage = rotatedImg;
+                state.illuminationCache = null;
                 state.workingImages[state.activePageIndex] = rotatedDataUrl;
                 if (!state.isCropped) {
                     state.originalUploads[state.activePageIndex] = rotatedDataUrl;
                 }
                 if (state.mode === 'filter') {
-                    applyMagicFilter();
+                    applyMagicFilter(true);
                 } else {
                     renderCanvas();
                 }
@@ -905,8 +998,25 @@
             showToast('Crop expanded to full frame', 'info');
         });
 
+        document.getElementById('resetSlidersBtn').addEventListener('click', () => {
+            state.brightness = 0;
+            state.contrast = 20;
+            state.threshold = 50;
+            state.sharpness = 35;
+            sliderBrightness.value = 0;
+            sliderContrast.value = 20;
+            sliderThreshold.value = 50;
+            sliderSharpness.value = 35;
+            document.getElementById('valBrightness').innerText = '0';
+            document.getElementById('valContrast').innerText = '20';
+            document.getElementById('valThreshold').innerText = '50';
+            document.getElementById('valSharpness').innerText = '35';
+            applyMagicFilter(true);
+            showToast('Sliders reset to optimal AI defaults', 'info');
+        });
+
         // =========================================================================
-        // AI AUTOMATIC DOCUMENT EDGE DETECTION (Gradient & Sobel Boundary Analysis)
+        // AI AUTOMATIC DOCUMENT EDGE DETECTION (Sobel Gradient Boundary Analysis)
         // =========================================================================
         document.getElementById('autoDetectBtn').addEventListener('click', () => {
             autoDetectDocumentEdges(false);
@@ -915,7 +1025,6 @@
         function autoDetectDocumentEdges(silent = false) {
             if (!state.rawImage) return;
 
-            // Downsample image to fast processing grid (max 240px)
             const procW = 240;
             const scale = procW / state.rawImage.width;
             const procH = Math.max(60, Math.round(state.rawImage.height * scale));
@@ -934,7 +1043,6 @@
                 gray[i] = 0.299 * imgData[idx] + 0.587 * imgData[idx + 1] + 0.114 * imgData[idx + 2];
             }
 
-            // Compute Sobel gradient magnitude
             const grad = new Float32Array(procW * procH);
             let maxGrad = 0;
             for (let y = 1; y < procH - 1; y++) {
@@ -956,7 +1064,6 @@
             const marginX = Math.floor(procW * 0.03);
             const marginY = Math.floor(procH * 0.03);
 
-            // Search from each quadrant corner inward to locate strong document corners
             function findCornerFrom(startX, startY, dirX, dirY) {
                 let bestX = startX + dirX * Math.floor(procW * 0.08);
                 let bestY = startY + dirY * Math.floor(procH * 0.08);
@@ -973,7 +1080,6 @@
 
                         const gVal = grad[y * procW + x];
                         if (gVal > edgeThreshold) {
-                            // Prefer strong edges closest to the outer corner
                             const distPenalty = (dx / procW + dy / procH) * 180;
                             const score = gVal - distPenalty;
                             if (score > bestScore) {
@@ -995,7 +1101,6 @@
             const br = findCornerFrom(procW - 1, procH - 1, -1, -1);
             const bl = findCornerFrom(0, procH - 1, 1, -1);
 
-            // Validate polygon area is reasonable (at least 15% of image)
             const area = 0.5 * Math.abs(
                 (tl.x * tr.y - tr.x * tl.y) +
                 (tr.x * br.y - br.x * tr.y) +
@@ -1020,7 +1125,6 @@
             const M = A.map((row, i) => [...row, B[i]]);
 
             for (let i = 0; i < n; i++) {
-                // Partial pivoting
                 let maxRow = i;
                 for (let k = i + 1; k < n; k++) {
                     if (Math.abs(M[k][i]) > Math.abs(M[maxRow][i])) {
@@ -1048,10 +1152,6 @@
             return M.map(row => row[n]);
         }
 
-        /**
-         * Computes 3x3 Homography Matrix H mapping destination rectangle (u, v)
-         * back to source quadrilateral (x, y) for inverse bilinear sampling.
-         */
         function computeInverseHomography(srcPts, dstW, dstH) {
             const dstPts = [
                 { x: 0, y: 0 },
@@ -1085,14 +1185,11 @@
         }
 
         function orderCornersClockwise(pts) {
-            // Find centroid
             const cx = pts.reduce((s, p) => s + p.x, 0) / 4;
             const cy = pts.reduce((s, p) => s + p.y, 0) / 4;
 
-            // Sort by angle from centroid
             const sorted = [...pts].sort((a, b) => Math.atan2(a.y - cy, a.x - cx) - Math.atan2(b.y - cy, b.x - cx));
 
-            // Rotate array so Top-Left (smallest x + y) is first
             let tlIdx = 0;
             let minSum = Infinity;
             sorted.forEach((p, idx) => {
@@ -1115,18 +1212,15 @@
 
             setProcessing(true, 'Warping Perspective & Straightening...');
 
-            // Allow UI spinner to render before heavy pixel operation
             setTimeout(() => {
                 try {
                     const img = state.rawImage;
                     const srcW = img.width;
                     const srcH = img.height;
 
-                    // Ensure corners are strictly ordered [TL, TR, BR, BL]
                     const orderedNorm = orderCornersClockwise(state.corners);
                     const c = orderedNorm.map(p => ({ x: p.x * srcW, y: p.y * srcH }));
 
-                    // Calculate Euclidean edge lengths to determine natural output aspect ratio
                     const topW = Math.hypot(c[1].x - c[0].x, c[1].y - c[0].y);
                     const botW = Math.hypot(c[2].x - c[3].x, c[2].y - c[3].y);
                     const leftH = Math.hypot(c[3].x - c[0].x, c[3].y - c[0].y);
@@ -1135,7 +1229,6 @@
                     let targetW = Math.max(50, Math.round(Math.max(topW, botW)));
                     let targetH = Math.max(50, Math.round(Math.max(leftH, rightH)));
 
-                    // Cap max resolution to 2400px for ultra-fast mobile & desktop responsiveness
                     const maxDim = 2400;
                     if (targetW > maxDim || targetH > maxDim) {
                         const scaleDown = maxDim / Math.max(targetW, targetH);
@@ -1143,7 +1236,6 @@
                         targetH = Math.round(targetH * scaleDown);
                     }
 
-                    // Extract source pixel buffer
                     const srcCanvas = document.createElement('canvas');
                     srcCanvas.width = srcW;
                     srcCanvas.height = srcH;
@@ -1151,7 +1243,6 @@
                     sCtx.drawImage(img, 0, 0);
                     const srcData = sCtx.getImageData(0, 0, srcW, srcH).data;
 
-                    // Prepare destination buffer
                     const dstCanvas = document.createElement('canvas');
                     dstCanvas.width = targetW;
                     dstCanvas.height = targetH;
@@ -1159,13 +1250,11 @@
                     const dstImgData = dCtx.createImageData(targetW, targetH);
                     const dstData = dstImgData.data;
 
-                    // Compute Inverse Homography Matrix H (dst -> src)
                     const H = computeInverseHomography(c, targetW, targetH);
                     const h0 = H[0], h1 = H[1], h2 = H[2];
                     const h3 = H[3], h4 = H[4], h5 = H[5];
                     const h6 = H[6], h7 = H[7], h8 = H[8];
 
-                    // Inverse Bilinear Interpolation Mapping
                     for (let v = 0; v < targetH; v++) {
                         const rowOffset = v * targetW * 4;
                         const h1v_h2 = h1 * v + h2;
@@ -1203,7 +1292,6 @@
                                 dstData[dstIdx + 2] = srcData[idx00 + 2] * w00 + srcData[idx10 + 2] * w10 + srcData[idx01 + 2] * w01 + srcData[idx11 + 2] * w11;
                                 dstData[dstIdx + 3] = 255;
                             } else {
-                                // Clamp edge pixels cleanly
                                 const cx = Math.max(0, Math.min(srcW - 1, Math.round(sx)));
                                 const cy = Math.max(0, Math.min(srcH - 1, Math.round(sy)));
                                 const sIdx = (cy * srcW + cx) * 4;
@@ -1221,13 +1309,14 @@
                     const croppedImg = new Image();
                     croppedImg.onload = () => {
                         state.rawImage = croppedImg;
+                        state.illuminationCache = null;
                         state.workingImages[state.activePageIndex] = warpedDataUrl;
                         state.isCropped = true;
                         updateUndoButtonState();
                         state.corners = [{x:0, y:0}, {x:1, y:0}, {x:1, y:1}, {x:0, y:1}];
                         setProcessing(false);
                         switchMode('filter');
-                        showToast('Perspective flattened & cropped!', 'success');
+                        showToast('Perspective flattened & shadow-cleaned!', 'success');
                     };
                     croppedImg.src = warpedDataUrl;
                 } catch (err) {
@@ -1239,108 +1328,379 @@
         });
 
         // =========================================================================
-        // DOCUMENT MAGIC FILTER & UNSHARP MASKING ENGINE
+        // WORLD-CLASS ADAPTIVE ILLUMINATION NORMALIZATION & MAGIC FILTER ENGINE
+        // Eliminates uneven shadows & dark blotches using Morphological Background
+        // Estimation + Separable Gaussian-Approx Blur + Flat-Field Division
         // =========================================================================
-        function applyMagicFilter() {
-            if (!state.rawImage) return;
+
+        /**
+         * Fast Separable 1D Morphological Dilation (Max Filter)
+         * Removes dark text, lines, and stamps from the background illumination map
+         * so only the smooth local paper brightness & shadow gradient remains.
+         */
+        function separableMaxFilter(src, w, h, radius) {
+            const tmp = new Float32Array(w * h);
+            const dst = new Float32Array(w * h);
+
+            // Horizontal pass
+            for (let y = 0; y < h; y++) {
+                const row = y * w;
+                for (let x = 0; x < w; x++) {
+                    let maxV = 0;
+                    const x0 = Math.max(0, x - radius);
+                    const x1 = Math.min(w - 1, x + radius);
+                    for (let k = x0; k <= x1; k++) {
+                        const v = src[row + k];
+                        if (v > maxV) maxV = v;
+                    }
+                    tmp[row + x] = maxV;
+                }
+            }
+
+            // Vertical pass
+            for (let x = 0; x < w; x++) {
+                for (let y = 0; y < h; y++) {
+                    let maxV = 0;
+                    const y0 = Math.max(0, y - radius);
+                    const y1 = Math.min(h - 1, y + radius);
+                    for (let k = y0; k <= y1; k++) {
+                        const v = tmp[k * w + x];
+                        if (v > maxV) maxV = v;
+                    }
+                    dst[y * w + x] = maxV;
+                }
+            }
+            return dst;
+        }
+
+        /**
+         * Fast O(N) Separable Box Blur (2 passes approximate a smooth Gaussian blur)
+         * Ensures the illumination field has zero hard edges or halo artifacts.
+         */
+        function separableBoxBlur(src, w, h, radius) {
+            const tmp = new Float32Array(w * h);
+            const dst = new Float32Array(w * h);
+
+            // Horizontal running sum
+            for (let y = 0; y < h; y++) {
+                const row = y * w;
+                let sum = 0;
+                let count = 0;
+                for (let k = 0; k <= Math.min(w - 1, radius); k++) {
+                    sum += src[row + k];
+                    count++;
+                }
+                for (let x = 0; x < w; x++) {
+                    tmp[row + x] = sum / count;
+                    const nextX = x + radius + 1;
+                    const prevX = x - radius;
+                    if (nextX < w) { sum += src[row + nextX]; count++; }
+                    if (prevX >= 0) { sum -= src[row + prevX]; count--; }
+                }
+            }
+
+            // Vertical running sum
+            for (let x = 0; x < w; x++) {
+                let sum = 0;
+                let count = 0;
+                for (let k = 0; k <= Math.min(h - 1, radius); k++) {
+                    sum += tmp[k * w + x];
+                    count++;
+                }
+                for (let y = 0; y < h; y++) {
+                    dst[y * w + x] = sum / count;
+                    const nextY = y + radius + 1;
+                    const prevY = y - radius;
+                    if (nextY < h) { sum += tmp[nextY * w + x]; count++; }
+                    if (prevY >= 0) { sum -= tmp[prevY * w + x]; count--; }
+                }
+            }
+            return dst;
+        }
+
+        /**
+         * Builds & caches the local paper illumination map for the active image.
+         * Runs once per page/crop in ~5-10ms, enabling instant 60fps slider tuning.
+         */
+        function ensureIlluminationCache() {
+            if (!state.rawImage) return null;
+            if (state.illuminationCache && state.illuminationCache.imageRef === state.rawImage) {
+                return state.illuminationCache;
+            }
 
             const w = state.rawImage.width;
             const h = state.rawImage.height;
 
-            docCanvas.width = w;
-            docCanvas.height = h;
+            // Extract full-res source pixels once
+            const fullCanvas = document.createElement('canvas');
+            fullCanvas.width = w;
+            fullCanvas.height = h;
+            const fCtx = fullCanvas.getContext('2d', { willReadFrequently: true });
+            fCtx.drawImage(state.rawImage, 0, 0);
+            const srcData = fCtx.getImageData(0, 0, w, h).data;
 
-            // Ensure display CSS sizing stays responsive inside viewport
-            const holderRect = canvasHolder.getBoundingClientRect();
-            const maxW = Math.max(100, holderRect.width - 32);
-            const maxH = Math.max(100, holderRect.height - 32);
-            const ratio = Math.min(maxW / w, maxH / h);
-            docCanvas.style.width = `${w * ratio}px`;
-            docCanvas.style.height = `${h * ratio}px`;
+            // Build downsampled illumination grid (max 200px)
+            const maxGrid = 200;
+            const scale = Math.min(1, maxGrid / Math.max(w, h));
+            const bgW = Math.max(24, Math.round(w * scale));
+            const bgH = Math.max(24, Math.round(h * scale));
 
-            ctx.drawImage(state.rawImage, 0, 0);
+            const smallCanvas = document.createElement('canvas');
+            smallCanvas.width = bgW;
+            smallCanvas.height = bgH;
+            const sCtx = smallCanvas.getContext('2d', { willReadFrequently: true });
+            sCtx.drawImage(state.rawImage, 0, 0, bgW, bgH);
+            const smallData = sCtx.getImageData(0, 0, bgW, bgH).data;
 
-            const imgData = ctx.getImageData(0, 0, w, h);
-            const data = imgData.data;
-            const len = data.length;
+            const n = bgW * bgH;
+            let rawR = new Float32Array(n);
+            let rawG = new Float32Array(n);
+            let rawB = new Float32Array(n);
 
-            const bOffset = parseInt(state.brightness);
-            const contrast = parseInt(state.contrast);
-            const thresholdSensitivity = parseInt(state.threshold);
-            const sharpnessAmt = parseInt(state.sharpness) / 100;
+            for (let i = 0; i < n; i++) {
+                const idx = i * 4;
+                rawR[i] = smallData[idx];
+                rawG[i] = smallData[idx + 1];
+                rawB[i] = smallData[idx + 2];
+            }
+
+            // Radius proportional to page size (~4.5% of shorter edge) so text & logos vanish cleanly
+            const dilateRadius = Math.max(4, Math.round(Math.min(bgW, bgH) * 0.048));
+            const blurRadius = Math.max(4, Math.round(dilateRadius * 1.15));
+
+            // 1. Morphological dilation (max-filter) extracts local paper brightness
+            // 2. Two-pass separable box blur produces a silky-smooth Gaussian illumination field
+            const bgR = separableBoxBlur(separableBoxBlur(separableMaxFilter(rawR, bgW, bgH, dilateRadius), bgW, bgH, blurRadius), bgW, bgH, blurRadius);
+            const bgG = separableBoxBlur(separableBoxBlur(separableMaxFilter(rawG, bgW, bgH, dilateRadius), bgW, bgH, blurRadius), bgW, bgH, blurRadius);
+            const bgB = separableBoxBlur(separableBoxBlur(separableMaxFilter(rawB, bgW, bgH, dilateRadius), bgW, bgH, blurRadius), bgW, bgH, blurRadius);
+
+            state.illuminationCache = {
+                imageRef: state.rawImage,
+                w, h,
+                srcData,
+                bgW, bgH,
+                bgR, bgG, bgB
+            };
+            return state.illuminationCache;
+        }
+
+        let filterRafId = null;
+        let thumbDebounceTimer = null;
+
+        function scheduleMagicFilter() {
+            if (filterRafId) cancelAnimationFrame(filterRafId);
+            filterRafId = requestAnimationFrame(() => {
+                applyMagicFilter(false);
+                // Debounce sidebar thumbnail JPEG encoding so sliders remain silky smooth
+                clearTimeout(thumbDebounceTimer);
+                thumbDebounceTimer = setTimeout(commitCanvasToActivePage, 140);
+            });
+        }
+
+        function commitCanvasToActivePage() {
+            if (state.activePageIndex < 0 || !state.rawImage) return;
+            state.pages[state.activePageIndex] = docCanvas.toDataURL('image/jpeg', 0.93);
+            updatePagesSidebar();
+        }
+
+        function applyMagicFilter(immediateCommit = true) {
+            if (!state.rawImage) return;
+
+            const cache = ensureIlluminationCache();
+            if (!cache) return;
+
+            const { w, h, srcData, bgW, bgH, bgR, bgG, bgB } = cache;
+
+            if (docCanvas.width !== w || docCanvas.height !== h) {
+                docCanvas.width = w;
+                docCanvas.height = h;
+            }
+            fitCanvasToViewport(w, h);
+
+            // Fast path for untouched original cropped image
+            if (state.filter === 'original') {
+                ctx.drawImage(state.rawImage, 0, 0);
+                if (immediateCommit) commitCanvasToActivePage();
+                return;
+            }
+
+            const outImgData = ctx.createImageData(w, h);
+            const out = outImgData.data;
+
+            const bOffset = parseInt(state.brightness, 10);
+            const contrast = parseInt(state.contrast, 10);
+            const cleanAmt = parseInt(state.threshold, 10); // 0..100 Paper Clean strength
+            const sharpnessAmt = parseInt(state.sharpness, 10) / 100;
+
             const cFactor = (259 * (contrast + 255)) / (255 * (259 - contrast));
 
-            // Optional fast unsharp mask pass for crisp text edges
-            let srcCopy = null;
-            if (sharpnessAmt > 0.05 && state.filter !== 'original') {
-                srcCopy = new Uint8ClampedArray(data);
-            }
+            // Smooth levels parameters driven by Paper Clean slider (no harsh step cliffs!)
+            const whitePoint = 252 - cleanAmt * 0.52; // ~226 at default 50 -> pure crisp white paper
+            const blackPoint = 8 + cleanAmt * 0.42;   // ~29 at default 50 -> rich deep ink
+            const levelSpan = Math.max(20, whitePoint - blackPoint);
+            const invLevelSpan = 255.0 / levelSpan;
 
-            for (let i = 0; i < len; i += 4) {
-                let r = data[i];
-                let g = data[i + 1];
-                let b = data[i + 2];
+            // B&W smooth anti-aliased pivot & transition band
+            const bwPivot = 212 - cleanAmt * 0.85;
+            const bwSoftWidth = 28; // Smooth anti-aliased edge transition for neat text
 
-                const gray = 0.299 * r + 0.587 * g + 0.114 * b;
+            const scaleX = (bgW - 1) / Math.max(1, w - 1);
+            const scaleY = (bgH - 1) / Math.max(1, h - 1);
 
-                if (state.filter === 'magic') {
-                    // Adaptive Paper Whitening & Ink Vibrance
-                    const cutoff = 195 - thresholdSensitivity;
-                    if (gray > cutoff) {
-                        const boost = Math.min(1, (gray - cutoff) / 45);
-                        r = r + (255 - r) * (0.65 + 0.35 * boost);
-                        g = g + (255 - g) * (0.65 + 0.35 * boost);
-                        b = b + (255 - b) * (0.65 + 0.35 * boost);
-                    } else {
-                        // Deepen ink & colored stamps without crushing saturation
-                        r = Math.max(0, r * 0.78 - 12);
-                        g = Math.max(0, g * 0.78 - 12);
-                        b = Math.max(0, b * 0.78 - 12);
+            const mode = state.filter;
+
+            for (let y = 0; y < h; y++) {
+                const gy = y * scaleY;
+                const y0 = gy | 0;
+                const y1 = Math.min(bgH - 1, y0 + 1);
+                const fy = gy - y0;
+                const invFy = 1.0 - fy;
+                const bgRow0 = y0 * bgW;
+                const bgRow1 = y1 * bgW;
+                const rowOffset = y * w * 4;
+
+                for (let x = 0; x < w; x++) {
+                    const idx = rowOffset + x * 4;
+                    const sr = srcData[idx];
+                    const sg = srcData[idx + 1];
+                    const sb = srcData[idx + 2];
+
+                    // Bilinearly sample smooth local paper background (bgR, bgG, bgB)
+                    const gx = x * scaleX;
+                    const x0 = gx | 0;
+                    const x1 = Math.min(bgW - 1, x0 + 1);
+                    const fx = gx - x0;
+                    const invFx = 1.0 - fx;
+
+                    const w00 = invFx * invFy;
+                    const w10 = fx * invFy;
+                    const w01 = invFx * fy;
+                    const w11 = fx * fy;
+
+                    const i00 = bgRow0 + x0;
+                    const i10 = bgRow0 + x1;
+                    const i01 = bgRow1 + x0;
+                    const i11 = bgRow1 + x1;
+
+                    const locBgR = bgR[i00] * w00 + bgR[i10] * w10 + bgR[i01] * w01 + bgR[i11] * w11;
+                    const locBgG = bgG[i00] * w00 + bgG[i10] * w10 + bgG[i01] * w01 + bgG[i11] * w11;
+                    const locBgB = bgB[i00] * w00 + bgB[i10] * w10 + bgB[i01] * w01 + bgB[i11] * w11;
+
+                    // Flat-Field Division Normalization (removes shadows smoothly across the entire page!)
+                    // Protective floor prevents pitch-black borders outside paper from amplifying sensor noise
+                    const safeR = locBgR < 32 ? 32 : locBgR;
+                    const safeG = locBgG < 32 ? 32 : locBgG;
+                    const safeB = locBgB < 32 ? 32 : locBgB;
+
+                    let nr = (sr / safeR) * 255;
+                    let ng = (sg / safeG) * 255;
+                    let nb = (sb / safeB) * 255;
+
+                    // Clamp normalized values cleanly
+                    if (nr > 255) nr = 255;
+                    if (ng > 255) ng = 255;
+                    if (nb > 255) nb = 255;
+
+                    let r, g, b;
+
+                    if (mode === 'magic') {
+                        // Smooth continuous levels mapping: pure white paper, crisp dark ink, vibrant stamps
+                        r = (nr - blackPoint) * invLevelSpan;
+                        g = (ng - blackPoint) * invLevelSpan;
+                        b = (nb - blackPoint) * invLevelSpan;
+
+                        r = r < 0 ? 0 : (r > 255 ? 255 : r);
+                        g = g < 0 ? 0 : (g > 255 ? 255 : g);
+                        b = b < 0 ? 0 : (b > 255 ? 255 : b);
+
+                        // Subtle chroma vibrance boost on ink/stamps (leaves white paper 100% neutral)
+                        const luma = 0.299 * r + 0.587 * g + 0.114 * b;
+                        if (luma < 238) {
+                            const satBoost = 1.28;
+                            r = luma + (r - luma) * satBoost;
+                            g = luma + (g - luma) * satBoost;
+                            b = luma + (b - luma) * satBoost;
+                        }
+                    } else if (mode === 'soft_color') {
+                        // Natural balanced document cleaning (75% shadow removal + gentle levels)
+                        const blendR = sr * 0.25 + nr * 0.75;
+                        const blendG = sg * 0.25 + ng * 0.75;
+                        const blendB = sb * 0.25 + nb * 0.75;
+                        const softWhite = 254 - cleanAmt * 0.30;
+                        const softBlack = cleanAmt * 0.18;
+                        const softInv = 255.0 / Math.max(40, softWhite - softBlack);
+                        r = (blendR - softBlack) * softInv;
+                        g = (blendG - softBlack) * softInv;
+                        b = (blendB - softBlack) * softInv;
+                    } else if (mode === 'crisp_bw') {
+                        // Shadow-removed luminance with smooth anti-aliased S-curve thresholding
+                        const normGray = 0.299 * nr + 0.587 * ng + 0.114 * nb;
+                        let t = (normGray - (bwPivot - bwSoftWidth * 0.5)) / bwSoftWidth;
+                        if (t <= 0) {
+                            r = g = b = 0;
+                        } else if (t >= 1) {
+                            r = g = b = 255;
+                        } else {
+                            // Smoothstep Hermite interpolation for crisp anti-aliased typography
+                            const smooth = t * t * (3 - 2 * t) * 255;
+                            r = g = b = smooth;
+                        }
+                    } else if (mode === 'gray') {
+                        // Flatbed-scanner quality Grayscale HD
+                        const normGray = 0.299 * nr + 0.587 * ng + 0.114 * nb;
+                        const mapped = (normGray - blackPoint) * invLevelSpan;
+                        r = g = b = mapped;
                     }
-                } else if (state.filter === 'crisp_bw') {
-                    const bw = gray > (155 - thresholdSensitivity * 0.85) ? 255 : 0;
-                    r = g = b = bw;
-                } else if (state.filter === 'gray') {
-                    r = g = b = gray;
-                }
 
-                if (state.filter !== 'original') {
-                    r = cFactor * (r - 128) + 128 + bOffset;
-                    g = cFactor * (g - 128) + 128 + bOffset;
-                    b = cFactor * (b - 128) + 128 + bOffset;
-                }
+                    // Apply user Brightness & Contrast smoothly
+                    if (mode !== 'crisp_bw') {
+                        r = cFactor * (r - 128) + 128 + bOffset;
+                        g = cFactor * (g - 128) + 128 + bOffset;
+                        b = cFactor * (b - 128) + 128 + bOffset;
+                    } else if (bOffset !== 0) {
+                        r += bOffset; g += bOffset; b += bOffset;
+                    }
 
-                data[i]     = Math.min(255, Math.max(0, r));
-                data[i + 1] = Math.min(255, Math.max(0, g));
-                data[i + 2] = Math.min(255, Math.max(0, b));
+                    out[idx]     = r < 0 ? 0 : (r > 255 ? 255 : r);
+                    out[idx + 1] = g < 0 ? 0 : (g > 255 ? 255 : g);
+                    out[idx + 2] = b < 0 ? 0 : (b > 255 ? 255 : b);
+                    out[idx + 3] = 255;
+                }
             }
 
-            // Apply 3x3 Laplacian Sharpening Kernel when Sharpness > 0
-            if (srcCopy && state.filter !== 'crisp_bw') {
-                const postFiltered = new Uint8ClampedArray(data);
-                const k = sharpnessAmt * 0.85;
+            // Noise-Gated Unsharp Masking (Crisps text edges while keeping white paper 100% spotless)
+            if (sharpnessAmt > 0.04 && mode !== 'crisp_bw') {
+                const copy = new Uint8ClampedArray(out);
+                const k = sharpnessAmt * 0.9;
+                const noiseGate = 5; // Ignores tiny paper grain so white stays pure #FFFFFF
+
                 for (let y = 1; y < h - 1; y++) {
+                    const rowIdx = y * w;
                     for (let x = 1; x < w - 1; x++) {
-                        const idx = (y * w + x) * 4;
+                        const idx = (rowIdx + x) * 4;
                         const top = idx - w * 4;
                         const bot = idx + w * 4;
                         const left = idx - 4;
                         const right = idx + 4;
 
                         for (let c = 0; c < 3; c++) {
-                            const center = postFiltered[idx + c];
-                            const neighbors = (postFiltered[top + c] + postFiltered[bot + c] + postFiltered[left + c] + postFiltered[right + c]) * 0.25;
-                            const sharp = center + k * (center - neighbors);
-                            data[idx + c] = Math.min(255, Math.max(0, sharp));
+                            const center = copy[idx + c];
+                            const avgNeighbors = (copy[top + c] + copy[bot + c] + copy[left + c] + copy[right + c]) * 0.25;
+                            const diff = center - avgNeighbors;
+                            if (diff > noiseGate || diff < -noiseGate) {
+                                const sharp = center + k * diff;
+                                out[idx + c] = sharp < 0 ? 0 : (sharp > 255 ? 255 : sharp);
+                            }
                         }
                     }
                 }
             }
 
-            ctx.putImageData(imgData, 0, 0);
+            ctx.putImageData(outImgData, 0, 0);
 
-            state.pages[state.activePageIndex] = docCanvas.toDataURL('image/jpeg', 0.92);
-            updatePagesSidebar();
+            if (immediateCommit) {
+                commitCanvasToActivePage();
+            }
         }
 
         // Filter button click listeners
@@ -1355,30 +1715,30 @@
                 target.classList.remove('bg-slate-800', 'text-slate-300', 'border-slate-700');
 
                 state.filter = target.dataset.filter;
-                applyMagicFilter();
+                applyMagicFilter(true);
             });
         });
 
-        // Fine-tuning adjustments
+        // Real-time 60fps Fine-Tuning Sliders
         sliderBrightness.addEventListener('input', (e) => {
             document.getElementById('valBrightness').innerText = e.target.value;
             state.brightness = e.target.value;
-            applyMagicFilter();
+            scheduleMagicFilter();
         });
         sliderContrast.addEventListener('input', (e) => {
             document.getElementById('valContrast').innerText = e.target.value;
             state.contrast = e.target.value;
-            applyMagicFilter();
+            scheduleMagicFilter();
         });
         sliderThreshold.addEventListener('input', (e) => {
             document.getElementById('valThreshold').innerText = e.target.value;
             state.threshold = e.target.value;
-            applyMagicFilter();
+            scheduleMagicFilter();
         });
         sliderSharpness.addEventListener('input', (e) => {
             document.getElementById('valSharpness').innerText = e.target.value;
             state.sharpness = e.target.value;
-            applyMagicFilter();
+            scheduleMagicFilter();
         });
 
         // =========================================================================
@@ -1387,19 +1747,10 @@
         function renderCanvas() {
             if (!state.rawImage) return;
 
-            const holderRect = canvasHolder.getBoundingClientRect();
-            const maxW = Math.max(100, holderRect.width - 32);
-            const maxH = Math.max(100, holderRect.height - 32);
-
             const w = state.rawImage.width;
             const h = state.rawImage.height;
 
-            const ratio = Math.min(maxW / w, maxH / h);
-            const dispW = w * ratio;
-            const dispH = h * ratio;
-
-            docCanvas.style.width = `${dispW}px`;
-            docCanvas.style.height = `${dispH}px`;
+            const { dispW, dispH } = fitCanvasToViewport(w, h);
 
             docCanvas.width = w;
             docCanvas.height = h;
@@ -1420,7 +1771,6 @@
             const offsetX = rect.left - holderRect.left;
             const offsetY = rect.top - holderRect.top;
 
-            // Update dimmed mask backdrop strictly over the image
             dimBackdrop.setAttribute('x', offsetX);
             dimBackdrop.setAttribute('y', offsetY);
             dimBackdrop.setAttribute('width', dispW);
@@ -1435,7 +1785,6 @@
             polyCrop.setAttribute('points', ptsString);
             polyMaskHole.setAttribute('points', ptsString);
 
-            // Rule of Thirds Alignment Grid inside quadrilateral
             const lerp = (p1, p2, t) => ({ x: p1.x + (p2.x - p1.x) * t, y: p1.y + (p2.y - p1.y) * t });
             const t1 = lerp(pts[0], pts[1], 0.333), b1 = lerp(pts[3], pts[2], 0.333);
             const t2 = lerp(pts[0], pts[1], 0.666), b2 = lerp(pts[3], pts[2], 0.666);
@@ -1493,7 +1842,6 @@
             if (!state.rawImage) return;
             loupeContainer.classList.remove('hidden');
 
-            // Position loupe on opposite side of the corner being dragged so finger never blocks it
             if (normX < 0.45 && normY < 0.45) {
                 loupeContainer.style.left = 'auto';
                 loupeContainer.style.right = '16px';
@@ -1525,7 +1873,7 @@
         function startDrag(e) {
             e.preventDefault();
             e.stopPropagation();
-            state.activeHandle = parseInt(e.currentTarget.dataset.index);
+            state.activeHandle = parseInt(e.currentTarget.dataset.index, 10);
             const pt = state.corners[state.activeHandle];
             updateLoupe(pt.x, pt.y);
             window.addEventListener('pointermove', onDrag);
@@ -1555,11 +1903,10 @@
             renderCanvas();
         }
 
-        // Edge Midpoint Dragging (Moves both adjacent corners simultaneously)
         function startEdgeDrag(e) {
             e.preventDefault();
             e.stopPropagation();
-            state.activeEdge = parseInt(e.currentTarget.dataset.edge);
+            state.activeEdge = parseInt(e.currentTarget.dataset.edge, 10);
             state.dragStartMouse = { x: e.clientX, y: e.clientY };
             state.dragStartCorners = state.corners.map(c => ({ ...c }));
             window.addEventListener('pointermove', onEdgeDrag);
@@ -1578,7 +1925,6 @@
             const c1 = state.dragStartCorners[idx1];
             const c2 = state.dragStartCorners[idx2];
 
-            // Clamp delta so neither corner leaves [0, 1]
             const clampedDx = Math.max(-Math.min(c1.x, c2.x), Math.min(1 - Math.max(c1.x, c2.x), dx));
             const clampedDy = Math.max(-Math.min(c1.y, c2.y), Math.min(1 - Math.max(c1.y, c2.y), dy));
 
@@ -1662,6 +2008,7 @@
 
             if (state.pages.length === 0) {
                 state.rawImage = null;
+                state.illuminationCache = null;
                 emptyState.classList.remove('hidden');
                 docCanvas.classList.add('hidden');
                 controlsPanel.classList.add('hidden');
